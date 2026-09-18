@@ -1,0 +1,21 @@
+#include "/Engine/Public/Platform.ush"
+
+void MainVS(
+    in uint VertexID : SV_VertexID,
+    in float4 InPosition : ATTRIBUTE0,
+    out float4 OutPosition : SV_POSITION
+)
+{
+    float2 UV = float2((VertexID << 1) & 2,VertexID & 2); 
+    OutPosition = float4(UV * float2(2, -2) + float2(-1,1), 0, 1);
+}
+
+float4 MyColor;
+void MainPS(
+    in float4 InPosition : SV_POSITION,
+    out float4 OutColor : SV_TARGET0
+)
+{
+    OutColor = MyColor;
+    OutColor = InPosition * MyColor;
+}
